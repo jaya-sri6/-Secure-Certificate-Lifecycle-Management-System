@@ -1,0 +1,237 @@
+{
+  "info": {
+    "name": "Secure Certificate Lifecycle Management System",
+    "description": "API collection for Certificate Management System",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john_doe\",\n  \"password\": \"SecurePass123!\",\n  \"email\": \"john@example.com\"\n}"
+            }
+          },
+          "response": {
+            "status": 201,
+            "body": "{\n  \"status\": 201,\n  \"success\": true,\n  \"message\": \"User registered successfully\",\n  \"data\": {\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"tokenType\": \"Bearer\",\n    \"expiresIn\": 86400,\n    \"username\": \"john_doe\",\n    \"role\": \"USER\"\n  },\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john_doe\",\n  \"password\": \"SecurePass123!\"\n}"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"tokenType\": \"Bearer\",\n    \"expiresIn\": 86400,\n    \"username\": \"john_doe\",\n    \"role\": \"USER\"\n  },\n  \"timestamp\": \"2024-01-01T10:05:00\"\n}"
+          }
+        },
+        {
+          "name": "Verify Token",
+          "request": {
+            "method": "POST",\n            "url": "http://localhost:8080/api/auth/verify",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Token is valid\",\n  \"data\": true,\n  \"timestamp\": \"2024-01-01T10:10:00\"\n}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Certificate Management",
+      "item": [
+        {
+          "name": "Issue Certificate (ADMIN)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/api/certificates",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <admin-jwt-token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"ACME Corporation\",\n  \"certificateData\": \"-----BEGIN CERTIFICATE-----\\nMIIC...\n-----END CERTIFICATE-----\",\n  \"thumbprint\": \"d41d8cd98f00b204e9800998ecf8427e\",\n  \"issueDate\": \"2024-01-01T10:00:00\",\n  \"expiryDate\": \"2025-01-01T10:00:00\"\n}"
+            }
+          },
+          "response": {
+            "status": 201,
+            "body": "{\n  \"status\": 201,\n  \"success\": true,\n  \"message\": \"Certificate issued successfully\",\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"owner\": \"ACME Corporation\",\n    \"thumbprint\": \"d41d8cd98f00b204e9800998ecf8427e\",\n    \"status\": \"ACTIVE\",\n    \"issueDate\": \"2024-01-01T10:00:00\",\n    \"expiryDate\": \"2025-01-01T10:00:00\",\n    \"isValid\": true,\n    \"isExpired\": false\n  },\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Get Certificate by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/certificates/550e8400-e29b-41d4-a716-446655440000",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Certificate retrieved successfully\",\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"owner\": \"ACME Corporation\",\n    \"thumbprint\": \"d41d8cd98f00b204e9800998ecf8427e\",\n    \"status\": \"ACTIVE\",\n    \"issueDate\": \"2024-01-01T10:00:00\",\n    \"expiryDate\": \"2025-01-01T10:00:00\",\n    \"isValid\": true,\n    \"isExpired\": false\n  },\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Get Certificates by Owner",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/certificates/owner/ACME%20Corporation",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Certificates retrieved successfully\",\n  \"data\": [...],\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Get Active Certificates by Owner",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/certificates/owner/ACME%20Corporation/active",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Active certificates retrieved successfully\",\n  \"data\": [...],\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Get Expired Certificates",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/certificates/expired",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Expired certificates retrieved successfully\",\n  \"data\": [...],\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Get Certificates by Status",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/certificates/status/ACTIVE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <your-jwt-token>"
+              }
+            ]
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Certificates retrieved successfully\",\n  \"data\": [...],\n  \"timestamp\": \"2024-01-01T10:00:00\"\n}"
+          }
+        },
+        {
+          "name": "Renew Certificate (ADMIN)",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8080/api/certificates/550e8400-e29b-41d4-a716-446655440000/renew",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <admin-jwt-token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificateData\": \"-----BEGIN CERTIFICATE-----\\nNEW...\n-----END CERTIFICATE-----\",\n  \"thumbprint\": \"new-thumbprint-hash\",\n  \"newExpiryDate\": \"2026-01-01T10:00:00\"\n}"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Certificate renewed successfully\",\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"ACTIVE\",\n    \"renewalDate\": \"2024-06-01T15:30:00\",\n    \"expiryDate\": \"2026-01-01T10:00:00\",\n    \"isValid\": true\n  },\n  \"timestamp\": \"2024-06-01T15:30:00\"\n}"
+          }
+        },
+        {
+          "name": "Revoke Certificate (ADMIN)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/certificates/550e8400-e29b-41d4-a716-446655440000/revoke",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <admin-jwt-token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Key compromise\"\n}"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\n  \"status\": 200,\n  \"success\": true,\n  \"message\": \"Certificate revoked successfully\",\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"REVOKED\",\n    \"revocationReason\": \"Key compromise\",\n    \"revocationDate\": \"2024-07-01T12:00:00\",\n    \"isValid\": false\n  },\n  \"timestamp\": \"2024-07-01T12:00:00\"\n}"
+          }
+        }
+      ]
+    }
+  ]
+}
